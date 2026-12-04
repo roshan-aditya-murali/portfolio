@@ -126,6 +126,7 @@ export default function App() {
                 <p className="question">{r.question}</p>
                 <h3>{r.title}</h3>
                 <p>{r.body}</p>
+                <p className="kv"><span className="k">role:</span> {r.role}</p>
                 <ul className="chips">{r.stack.map((s) => <li key={s}>{s}</li>)}</ul>
                 <p className="status">{r.status}</p>
               </article>
@@ -134,15 +135,25 @@ export default function App() {
         </section>
 
         <section id="projects">
-          <SectionHead file="projects.tsx" title="Projects" />
-          <div className="grid projects">
+          <SectionHead file="projects.tsx" title="Projects" intro="What each project solves, what I built, and what came out of it." />
+          <div className="project-list">
             {projects.map((p) => (
-              <article key={p.title} className="card">
-                <p className="tag">{p.tag}</p>
-                <h3>
-                  {p.link ? <a href={p.link}>{p.title} <ExternalLink size={15} /></a> : p.title}
-                </h3>
-                <p>{p.body}</p>
+              <article key={p.title} className="card project">
+                <div className="project-head">
+                  <div>
+                    <p className="tag">{p.tag}</p>
+                    <h3>{p.title}</h3>
+                  </div>
+                  {p.link && (
+                    <a className="btn small" href={p.link}><Github size={15} /> View code <ExternalLink size={13} /></a>
+                  )}
+                </div>
+                <p className="context">{p.context}</p>
+                <dl className="details">
+                  <div><dt>role:</dt><dd>{p.role}</dd></div>
+                  <div><dt>built:</dt><dd><ul>{p.built.map((b) => <li key={b}>{b}</li>)}</ul></dd></div>
+                  <div><dt>impact:</dt><dd>{p.impact}</dd></div>
+                </dl>
                 <ul className="chips">{p.stack.map((s) => <li key={s}>{s}</li>)}</ul>
               </article>
             ))}
